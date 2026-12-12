@@ -1,5 +1,5 @@
-
-let compChoice, playerChoice;
+let compScore = 0;
+let playerScore = 0;
 
 function getComputerChoice() {
     const num = Math.floor(Math.random() * 3);
@@ -9,73 +9,50 @@ function getComputerChoice() {
     else return "scissors";
 }
 
-function getHumanChoice() {
-    const choice = parseInt(
-        prompt("Enter the number corresponding to your choice:\n0. Rock\n1. Paper\n2. Scissors")
-    );
-
-    if (choice === 0) return "rock";
-    else if (choice === 1) return "paper";
-    else if (choice === 2) return "scissors";
-    else {
-        console.log("Invalid choice. Try again.");
-        return getHumanChoice();
-    }
-}
-
-let compScore = 0, playerScore = 0;
-
-function Score() {
-    compChoice = getComputerChoice();
-    playerChoice = getHumanChoice();
+function Score(compChoice, playerChoice) {
+    // Prevent further rounds once a player reaches 5 points
+    if (compScore >= 5 || playerScore >= 5) return;
 
     if (compChoice === playerChoice) {
         console.log("It's a draw!");
-    }
-
-    else if (compChoice === "rock" && playerChoice === "paper") {
+    } else if (compChoice === "rock" && playerChoice === "paper") {
         playerScore++;
-    }
-
-    else if (compChoice === "paper" && playerChoice === "rock") {
+    } else if (compChoice === "paper" && playerChoice === "rock") {
         compScore++;
-    }
-
-    else if (compChoice === "scissors" && playerChoice === "paper") {
-        playerScore++;
-    }
-
-    else if (compChoice === "paper" && playerChoice === "scissors") {
-        playerScore++;
-    }
-
-    else if (compChoice === "rock" && playerChoice === "scissors") {
+    } else if (compChoice === "scissors" && playerChoice === "paper") {
         compScore++;
-    }
-
-    else if (compChoice === "scissors" && playerChoice === "rock") {
+    } else if (compChoice === "paper" && playerChoice === "scissors") {
+        playerScore++;
+    } else if (compChoice === "rock" && playerChoice === "scissors") {
+        compScore++;
+    } else if (compChoice === "scissors" && playerChoice === "rock") {
         playerScore++;
     }
 
-    console.log(`Computer chose ${compChoice}, you chose ${playerChoice}`);
+    const CScore = document.querySelector("#compScore");
+    const PScore = document.querySelector("#playerScore");
+    CScore.textContent = `${compScore}`;
+    PScore.textContent = `${playerScore}`;
+
+    const choice = document.querySelector("#choices");
+    choice.textContent = `Computer Chose: ${compChoice} | Player Chose: ${playerChoice}`;
+
+    // Check for the match winner after each round
+    if (compScore >= 5 || playerScore >= 5) {
+        const result = document.querySelector("#result");
+        result.textContent = `Congratulations!! The winner is ${playerScore >= 5 ? "Player" : "Computer"}`;
+    }
 }
 
 function playgame() {
-    for (let i = 0; i < 5; i++) {
-        console.log(`Round ${i + 1}`);
-        Score();
-        console.log(`Player score: ${playerScore} | Computer score: ${compScore}`);
-    }
+    const rock = document.querySelector("#rock");
+    rock.addEventListener("click", () => Score(getComputerChoice(), "rock"));
 
-    if (playerScore > compScore) {
-        console.log("You win the game!");
-    }
-    else if (compScore > playerScore) {
-        console.log("Computer wins the game!");
-    }
-    else {
-        console.log("The game is a tie!");
-    }
+    const scissors = document.querySelector("#scissors");
+    scissors.addEventListener("click", () => Score(getComputerChoice(), "scissors"));
+
+    const paper = document.querySelector("#paper");
+    paper.addEventListener("click", () => Score(getComputerChoice(), "paper"));
 }
 
 playgame();
